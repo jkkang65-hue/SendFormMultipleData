@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+	
+<mapper namespace="Person">
+
+	<resultMap id="result" type="Person">
+		<result property="id" column="id" />
+		<result property="name" column="name" />
+		<result property="sex" column="sex" />
+		<result property="age" column="age" />		
+	</resultMap>
+	
+	<select id="selectAll" parameterType="hashmap" resultMap="result">
+		SELECT * FROM persons ORDER BY
+		<if test="column != null and column.equals('id')">id</if>
+		<if test="column != null and column.equals('name')">name</if>
+		<if test="column != null and column.equals('age')">age</if>		
+		<if test="sort != null and sort.equals('DESC')">DESC</if>
+		<if test="offset != null and recordsPerPage != null">
+		LIMIT #{offset}, #{recordsPerPage}
+		</if>
+	</select>	
+	
+	<select id="selectById" parameterType="int" resultMap="result">
+		SELECT * FROM persons WHERE id = #{id}
+	</select>
+	
+	<select id="selectCount" resultType="int">
+		SELECT COUNT(*) FROM persons
+	</select>
+		
+	<insert id="insert" parameterType="com.vo.Person" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO persons (name, sex, age) VALUES (#{name}, #{sex}, #{age});
+    </insert>
+    
+	<update id="update" parameterType="Person">
+		UPDATE persons SET name = #{name}, sex = #{sex}, age = #{age} WHERE id = #{id}
+	</update>
+	
+	<delete id="delete" parameterType="int">
+        DELETE from persons WHERE id = #{id}
+    </delete>
+    
+</mapper>
